@@ -30,7 +30,7 @@ const seedDatabase = async () => {
       const id = uuidv4();
       leaveTypeIds[lt.code] = id;
       await dbRun(
-        `INSERT INTO leave_types (id, code, name, annual_entitlement, carry_forward_limit, gender_restriction)
+        `INSERT OR IGNORE INTO leave_types (id, code, name, annual_entitlement, carry_forward_limit, gender_restriction)
          VALUES (?, ?, ?, ?, ?, ?)`,
         [id, lt.code, lt.name, lt.entitlement, lt.carryForward, lt.gender]
       );
@@ -157,7 +157,7 @@ const seedDatabase = async () => {
       const managerId = emp.manager ? employeeIds[emp.manager] : null;
 
       await dbRun(
-        `INSERT INTO employees 
+        `INSERT OR IGNORE INTO employees 
          (id, employee_code, name, email, phone, gender, date_of_joining, rank, department, manager_id)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [id, emp.code, emp.name, emp.email, emp.phone, emp.gender, emp.doj, emp.rank, emp.department, managerId]
@@ -170,7 +170,7 @@ const seedDatabase = async () => {
 
     const adminUserId = uuidv4();
     await dbRun(
-      `INSERT INTO users (id, username, password, email, role)
+      `INSERT OR IGNORE INTO users (id, username, password, email, role)
        VALUES (?, ?, ?, ?, ?)`,
       [adminUserId, 'admin', adminHash, 'admin@company.com', 'admin']
     );
@@ -179,7 +179,7 @@ const seedDatabase = async () => {
       const userId = uuidv4();
       const empId = employeeIds[emp.code];
       await dbRun(
-        `INSERT INTO users (id, username, password, email, role, employee_id)
+        `INSERT OR IGNORE INTO users (id, username, password, email, role, employee_id)
          VALUES (?, ?, ?, ?, ?, ?)`,
         [userId, emp.code.toLowerCase(), empHash, emp.email, 'employee', empId]
       );
@@ -217,7 +217,7 @@ const seedDatabase = async () => {
         const available = opening + entitled - taken;
 
         await dbRun(
-          `INSERT INTO leave_balances 
+          `INSERT OR IGNORE INTO leave_balances 
            (id, employee_id, leave_type_id, year, opening_balance, entitled_days, taken_days, available_days)
            VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
           [balanceId, empId, ltId, 2026, opening, entitled, taken, available]
@@ -240,7 +240,7 @@ const seedDatabase = async () => {
     for (const gh of gazettedHolidays) {
       const id = uuidv4();
       await dbRun(
-        `INSERT INTO holidays (id, holiday_date, holiday_name, holiday_type, year)
+        `INSERT OR IGNORE INTO holidays (id, holiday_date, holiday_name, holiday_type, year)
          VALUES (?, ?, ?, ?, ?)`,
         [id, gh.date, gh.name, 'GH', 2026]
       );
@@ -275,7 +275,7 @@ const seedDatabase = async () => {
       const id = uuidv4();
       rhIds.push(id);
       await dbRun(
-        `INSERT INTO holidays (id, holiday_date, holiday_name, holiday_type, year)
+        `INSERT OR IGNORE INTO holidays (id, holiday_date, holiday_name, holiday_type, year)
          VALUES (?, ?, ?, ?, ?)`,
         [id, rh.date, rh.name, 'RH', 2026]
       );
@@ -289,7 +289,7 @@ const seedDatabase = async () => {
         const id = uuidv4();
         const rhId = rhIds[rhIndex % rhIds.length];
         await dbRun(
-          `INSERT INTO restricted_holiday_selections (id, employee_id, holiday_id, year)
+          `INSERT OR IGNORE INTO restricted_holiday_selections (id, employee_id, holiday_id, year)
            VALUES (?, ?, ?, ?)`,
           [id, empId, rhId, 2026]
         );
