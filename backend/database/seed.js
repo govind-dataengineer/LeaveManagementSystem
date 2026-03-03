@@ -37,6 +37,7 @@ const seedDatabase = async () => {
     }
 
     // Create employees
+    // Note: Manager references must be created in order (managers before subordinates)
     const employees = [
       {
         code: 'EMP001',
@@ -50,28 +51,6 @@ const seedDatabase = async () => {
         manager: null
       },
       {
-        code: 'EMP002',
-        name: 'Priya Sharma',
-        email: 'priya@company.com',
-        phone: '98765-43211',
-        gender: 'Female',
-        doj: '2021-06-10',
-        rank: 'Senior Engineer',
-        department: 'Engineering',
-        manager: 'EMP001'
-      },
-      {
-        code: 'EMP003',
-        name: 'Amit Patel',
-        email: 'amit@company.com',
-        phone: '98765-43212',
-        gender: 'Male',
-        doj: '2025-09-01',
-        rank: 'Junior Engineer',
-        department: 'Engineering',
-        manager: 'EMP002'
-      },
-      {
         code: 'EMP004',
         name: 'Neha Singh',
         email: 'neha@company.com',
@@ -81,17 +60,6 @@ const seedDatabase = async () => {
         rank: 'HR Manager',
         department: 'Human Resources',
         manager: null
-      },
-      {
-        code: 'EMP005',
-        name: 'Vikram Verma',
-        email: 'vikram@company.com',
-        phone: '98765-43214',
-        gender: 'Male',
-        doj: '2022-01-10',
-        rank: 'Finance Executive',
-        department: 'Finance',
-        manager: 'EMP006'
       },
       {
         code: 'EMP006',
@@ -116,6 +84,39 @@ const seedDatabase = async () => {
         manager: null
       },
       {
+        code: 'EMP010',
+        name: 'Sakshi Joshi',
+        email: 'sakshi@company.com',
+        phone: '98765-43219',
+        gender: 'Female',
+        doj: '2020-11-01',
+        rank: 'Senior Manager',
+        department: 'Engineering',
+        manager: null
+      },
+      {
+        code: 'EMP002',
+        name: 'Priya Sharma',
+        email: 'priya@company.com',
+        phone: '98765-43211',
+        gender: 'Female',
+        doj: '2021-06-10',
+        rank: 'Senior Engineer',
+        department: 'Engineering',
+        manager: 'EMP001'
+      },
+      {
+        code: 'EMP005',
+        name: 'Vikram Verma',
+        email: 'vikram@company.com',
+        phone: '98765-43214',
+        gender: 'Male',
+        doj: '2022-01-10',
+        rank: 'Finance Executive',
+        department: 'Finance',
+        manager: 'EMP006'
+      },
+      {
         code: 'EMP008',
         name: 'Anjali Desai',
         email: 'anjali@company.com',
@@ -138,15 +139,15 @@ const seedDatabase = async () => {
         manager: 'EMP001'
       },
       {
-        code: 'EMP010',
-        name: 'Sakshi Joshi',
-        email: 'sakshi@company.com',
-        phone: '98765-43219',
-        gender: 'Female',
-        doj: '2020-11-01',
-        rank: 'Senior Manager',
+        code: 'EMP003',
+        name: 'Amit Patel',
+        email: 'amit@company.com',
+        phone: '98765-43212',
+        gender: 'Male',
+        doj: '2025-09-01',
+        rank: 'Junior Engineer',
         department: 'Engineering',
-        manager: null
+        manager: 'EMP002'
       }
     ];
 
